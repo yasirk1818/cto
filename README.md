@@ -1,36 +1,135 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WhatsApp Sender using whatsapp-web.js
 
-## Getting Started
+A Next.js application that allows you to send WhatsApp messages using whatsapp-web.js library.
 
-First, run the development server:
+## Features
 
+- 🔐 WhatsApp Web authentication using QR code
+- 📱 Send messages to any WhatsApp number
+- 💾 Persistent session storage (stays logged in)
+- 🎨 Modern and responsive UI
+- ⚡ Real-time connection status updates
+
+## Prerequisites
+
+- Node.js 18+ installed
+- A WhatsApp account
+
+## Installation
+
+1. Install dependencies:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Running the Application
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Start the development server:
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-## Learn More
+3. Wait for the QR code to appear
 
-To learn more about Next.js, take a look at the following resources:
+4. Open WhatsApp on your phone:
+   - Go to Settings → Linked Devices → Link a Device
+   - Scan the QR code displayed on the webpage
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+5. Once connected, you can send messages!
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## How to Use
 
-## Deploy on Vercel
+1. **Authentication**: 
+   - The first time you run the app, a QR code will appear
+   - Scan it with your WhatsApp mobile app
+   - Your session will be saved for future use
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+2. **Sending Messages**:
+   - Enter the recipient's phone number with country code (e.g., 923001234567)
+   - Type your message
+   - Click "Send Message"
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project Structure
+
+```
+├── app/
+│   ├── api/
+│   │   └── whatsapp/
+│   │       ├── status/route.ts    # Get WhatsApp client status
+│   │       └── send/route.ts      # Send message endpoint
+│   ├── page.tsx                   # Main UI component
+│   └── layout.tsx                 # Root layout
+├── lib/
+│   └── whatsapp-client.ts         # WhatsApp client singleton
+└── package.json
+```
+
+## API Endpoints
+
+### GET `/api/whatsapp/status`
+Returns the current status of the WhatsApp client.
+
+**Response:**
+```json
+{
+  "isReady": true,
+  "qrCode": "",
+  "statusMessage": "WhatsApp client is ready!",
+  "isInitialized": true
+}
+```
+
+### POST `/api/whatsapp/send`
+Sends a message to a WhatsApp number.
+
+**Request Body:**
+```json
+{
+  "number": "923001234567",
+  "message": "Hello from WhatsApp Sender!"
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "message": "Message sent successfully"
+}
+```
+
+## Technologies Used
+
+- **Next.js 16** - React framework
+- **whatsapp-web.js** - WhatsApp Web API wrapper
+- **TypeScript** - Type safety
+- **Tailwind CSS** - Styling
+
+## Important Notes
+
+- The WhatsApp session is stored locally in the `.wwebjs_auth` folder
+- Keep this folder to maintain your logged-in state
+- The first initialization may take a few seconds
+- Make sure to include the country code in phone numbers without the + symbol
+
+## Troubleshooting
+
+### QR Code not appearing
+- Wait a few seconds, the client needs to initialize
+- Check the browser console for errors
+
+### Message not sending
+- Ensure WhatsApp is connected (green status indicator)
+- Verify the phone number format (country code + number, no spaces or +)
+- Check that the number exists on WhatsApp
+
+### Session expired
+- Delete the `.wwebjs_auth` folder
+- Restart the application
+- Scan the QR code again
+
+## License
+
+MIT
